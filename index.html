@@ -876,7 +876,7 @@
           <div class="space-y-3 text-sm">
             <div class="font-semibold text-white">Direct Contact</div>
             <div class="flex flex-col gap-2">
-              <a data-bind="tel-link" href="tel:+919876543210"
+              <a data-bind="tel-link" href="tel:+919876543210" onclick="handleCallClick()"
                 class="inline-flex items-center gap-2 text-teal-300 hover:text-teal-200 font-medium">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round"
@@ -903,7 +903,7 @@
     <div
       class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 px-3 py-2.5 shadow-[0_-4px_12px_rgba(0,0,0,0.06)]">
       <div class="grid grid-cols-2 gap-2.5">
-        <a data-bind="tel-link" href="tel:+919876543210" onclick="return handleCallClick(event)"
+        <a data-bind="tel-link" href="tel:+919876543210" onclick="handleCallClick()"
           class="flex items-center justify-center gap-2 py-3 px-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-semibold text-sm min-h-[46px] active:scale-[0.98] transition-all">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round"
@@ -1347,13 +1347,12 @@
       };
 
       window.handleCallClick = function () {
+        const displayNum = formatPhoneDisplay(config.phone);
         if (!config.hasCustomPhone) {
-          alert(
-            `Demo Mode Notice:\nNo custom ?phone= parameter was passed in the URL. In production, this dials ${formatPhoneDisplay(config.phone)}.`
-          );
-          return false;
+          showToast(`Demo Call: Opening dialer for ${displayNum}`);
+        } else {
+          showToast(`Calling ${displayNum}...`);
         }
-        return true;
       };
 
       function openWhatsAppModal(message) {
